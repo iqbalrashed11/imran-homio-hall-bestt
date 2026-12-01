@@ -2,14 +2,12 @@
 // 🚀 ইমরান হোমিও হল — মূল ফ্রন্টএন্ড রেন্ডারিং ইঞ্জিন
 // =========================================================================
 
-// Import the functions you need from the SDKs you need
+// 1. Firebase SDK এবং Firestore ফাংশন ইমপোর্ট
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { getFirestore, collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 // Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyA5lSIQXsUVxgFQM3AnxgISyZAN0JZImBk",
   authDomain: "iqbalrashed-86a1d.firebaseapp.com",
@@ -20,9 +18,11 @@ const firebaseConfig = {
   measurementId: "G-KJJC9FQKQJ"
 };
 
-// Initialize Firebase
+// Initialize Firebase & Firestore
 const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
+const db = getFirestore(app); // Firestore ডাটাবেস ইনিশিয়ালাইজ করা হলো
+
 let currentBannerIndex = 0;
 let bannerTimer = null;
 let revealObserver = null;
@@ -272,10 +272,14 @@ function quickBook(name) {
   document.getElementById('sec-appointment').scrollIntoView({ behavior: 'smooth' });
 }
 
-// ডুয়েল সাবমিশন: GOOGLE SHEETS + WHATSAPP
+// =========================================================================
+// ট্রিপল সাবমিশন: FIREBASE FIRESTORE + GOOGLE SHEETS + WHATSAPP
+// =========================================================================
 async function handleAppointmentSubmit(e) {
   e.preventDefault();
   const c = getActiveContent();
+  const statusEl = document.getElementById('bookingStatus');
+  
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
   const service = document.getElementById('custService').value;
@@ -286,6 +290,21 @@ async function handleAppointmentSubmit(e) {
 
   const booking = { name, phone, service, shift, msg, time };
 
+  statusEl.innerText = "⏳ বুকিং জমা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...";
+
+  // ১. Firebase Firestore-এ ডাটা সেভ করা ('appointments' কালেকশনে)
+  try {
+    await addDoc(collection(db, "appointments"), {
+      ...booking,
+      status: "pending", // অ্যাডমিন প্যানেলে স্ট্যাটাস দেখানোর জন্য
+      createdAt: serverTimestamp() // সার্ভারের সঠিক সময়
+    });
+    console.log("Firestore-এ বুকিং সফলভাবে সেভ হয়েছে!");
+  } catch (error) {
+    console.error("Firestore Error:", error);
+  }
+
+  // ২. ব্রাউজারের LocalStorage-এ সেভ করা
   let myBookings = JSON.parse(localStorage.getItem('hundred_my_bookings') || '[]');
   myBookings.unshift(booking);
   localStorage.setItem('hundred_my_bookings', JSON.stringify(myBookings));
@@ -294,7 +313,8 @@ async function handleAppointmentSubmit(e) {
   allBookings.unshift(booking);
   localStorage.setItem('hundred_all_bookings', JSON.stringify(allBookings));
 
-  if (c.admin.googleSheetWebAppUrl) {
+  // ৩. Google Sheets-এ পাঠানো (যদি সেট করা থাকে)
+  if (c.admin && c.admin.googleSheetWebAppUrl) {
     try {
       fetch(c.admin.googleSheetWebAppUrl, {
         method: 'POST',
@@ -305,10 +325,11 @@ async function handleAppointmentSubmit(e) {
     } catch(err){}
   }
 
-  const waText = `নতুন বুকিং:\nনাম: ${name}\nফোন: ${phone}\nসার্ভিস: ${service}\nবিস্তারিত: ${msg}\nসময়: ${time}`;
+  // ৪. WhatsApp-এ পাঠানো
+  const waText = `নতুন বুকিং:\nনাম: ${name}\nফোন: ${phone}\nসার্ভিস: ${service}\nবিস্তারিত: ${msg}\nসময়: ${time}`;
   const waUrl = `https://wa.me/${c.contact.whatsapp}?text=${encodeURIComponent(waText)}`;
   
-  document.getElementById('bookingStatus').innerText = "✅ বুকিং সম্পন্ন হয়েছে! হোয়াটসঅ্যাপে পাঠানো হচ্ছে...";
+  statusEl.innerText = "✅ বুকিং সম্পন্ন হয়েছে! হোয়াটসঅ্যাপে পাঠানো হচ্ছে...";
   setTimeout(() => window.open(waUrl, '_blank'), 500);
 }
 
@@ -323,3 +344,11 @@ function openVisitorBookingsModal() {
   const list = JSON.parse(localStorage.getItem('hundred_my_bookings') || '[]');
   alert(`📋 আপনার বুকিং তালিকা:\n\n${list.length ? list.map((b,i)=>`${i+1}. ${b.service} (${b.time})`).join('\n') : 'কোনো বুকিং জমা নেই।'}`);
 }
+
+// HTML থেকে onclick / onsubmit কাজ করানোর জন্য ফাংশনগুলোকে window অবজেক্টে যুক্ত করা হলো
+window.slideBannerManual = slideBannerManual;
+window.goToBannerSlide = goToBannerSlide;
+window.filterServices = filterServices;
+window.quickBook = quickBook;
+window.handleAppointmentSubmit = handleAppointmentSubmit;
+window.openVisitorBookingsModal = openVisitorBookingsModal;
