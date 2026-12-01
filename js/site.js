@@ -2,6 +2,27 @@
 // 🚀 ইমরান হোমিও হল — মূল ফ্রন্টএন্ড রেন্ডারিং ইঞ্জিন
 // =========================================================================
 
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyA5lSIQXsUVxgFQM3AnxgISyZAN0JZImBk",
+  authDomain: "iqbalrashed-86a1d.firebaseapp.com",
+  projectId: "iqbalrashed-86a1d",
+  storageBucket: "iqbalrashed-86a1d.firebasestorage.app",
+  messagingSenderId: "95216639687",
+  appId: "1:95216639687:web:80ee386c0d5553d649e8e2",
+  measurementId: "G-KJJC9FQKQJ"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 let currentBannerIndex = 0;
 let bannerTimer = null;
 let revealObserver = null;
