@@ -8,9 +8,9 @@ const SITE_MEDIA = {
 
   // 2. Banner photos (YouTube 16:9 style)
   banners: [
-    { id: "b1", image: "assets/banners/homeo-banner1.jpg" },
-    { id: "b2", image: "assets/banners/homeo-banner2.jpg" },
-    { id: "b3", image: "assets/banners/homeo-banner3.jpg" }
+    { id: "b1", image: "assets/banners/homeo-banner1.svg" },
+    { id: "b2", image: "assets/banners/homeo-banner2.svg" },
+    { id: "b3", image: "assets/banners/homeo-banner3.svg" }
   ],
 
   // 3. Category filter medical SVG logos (Data-URI SVG code - no file download hassle)
@@ -25,17 +25,17 @@ const SITE_MEDIA = {
 
   // 4. 11 chronic disease treatment photo paths
   servicePhotos: {
-    1: "assets/photos/gastric.jpg",
-    2: "assets/photos/jaundice.jpg",
-    3: "assets/photos/blood-pressure.jpg",
-    4: "assets/photos/diabetes.jpg",
-    5: "assets/photos/spine-pain.jpg",
-    6: "assets/photos/gallstone.jpg",
-    7: "assets/photos/kidney-stone.jpg",
-    8: "assets/photos/sexual-health.jpg",
-    9: "assets/photos/weakness.jpg",
-    10: "assets/photos/arthritis.jpg",
-    11: "assets/photos/allergy-pox.jpg"
+    1: "assets/photos/gastric.svg",
+    2: "assets/photos/jaundice.svg",
+    3: "assets/photos/blood-pressure.svg",
+    4: "assets/photos/diabetes.svg",
+    5: "assets/photos/spine-pain.svg",
+    6: "assets/photos/gallstone.svg",
+    7: "assets/photos/kidney-stone.svg",
+    8: "assets/photos/sexual-health.svg",
+    9: "assets/photos/weakness.svg",
+    10: "assets/photos/arthritis.svg",
+    11: "assets/photos/allergy-pox.svg"
   },
 
   // 5. Homeo-pathic awareness video or YouTube link

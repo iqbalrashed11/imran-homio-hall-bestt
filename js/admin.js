@@ -112,7 +112,7 @@ function openMediaManagerModal() {
       ${m.banners.map((b, idx) => `
         <div class="admin-banner-row" id="banner-row-${idx}" style="display:flex;gap:10px;align-items:center;background:#fff5f7;border:1px solid var(--border);padding:8px;border-radius:8px;margin-bottom:8px;flex-wrap:wrap">
           <img id="prev-banner-${idx}" src="${b.image}" style="width:75px;height:40px;object-fit:cover;border-radius:4px;background:#eee" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 75 40%22><rect width=%2275%22 height=%2240%22 fill=%22%23eee%22/></svg>'"/>
-          <input type="text" id="adm-banner-input-${idx}" value="${b.image}" style="flex:1;min-width:160px;padding:6px;border:1px solid #ccc;border-radius:4px" placeholder="assets/banners/banner.jpg"/>
+          <input type="text" id="adm-banner-input-${idx}" value="${b.image}" style="flex:1;min-width:160px;padding:6px;border:1px solid #ccc;border-radius:4px" placeholder="assets/banners/banner.svg"/>
           <label class="admin-btn" style="background:#3498db;cursor:pointer;padding:6px 10px;font-size:12px">
             <i class="fas fa-folder-open"></i> 📁 ছবি নির্বাচন
             <input type="file" accept="image/*" style="display:none" onchange="handleFileSelect(event, 'adm-banner-input-${idx}', 'prev-banner-${idx}', 'assets/banners/')"/>
@@ -139,7 +139,7 @@ function openMediaManagerModal() {
             <img id="prev-svc-${s.id}" src="${photoPath}" style="width:45px;height:45px;object-fit:cover;border-radius:6px;background:#eee" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 45 45%22><rect width=%2245%22 height=%2245%22 fill=%22%23eee%22/></svg>'"/>
             <div style="flex:1;min-width:140px">
               <strong style="font-size:12px;display:block">${s.name.split('—')[0]}</strong>
-              <input type="text" id="adm-svc-img-${s.id}" value="${photoPath}" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #ccc;border-radius:4px" placeholder="assets/photos/image.jpg"/>
+              <input type="text" id="adm-svc-img-${s.id}" value="${photoPath}" style="width:100%;padding:4px 6px;font-size:12px;border:1px solid #ccc;border-radius:4px" placeholder="assets/photos/image.svg"/>
             </div>
             <label class="admin-btn" style="background:#3498db;cursor:pointer;font-size:11px;padding:6px 10px">
               <i class="fas fa-folder-open"></i> 📁 ছবি নির্বাচন
@@ -160,7 +160,7 @@ function openMediaManagerModal() {
 
 function addNewBannerRow() {
   const m = getActiveMedia();
-  m.banners.push({ id: `banner_${Date.now()}`, image: 'assets/banners/banner1.jpg' });
+  m.banners.push({ id: `banner_${Date.now()}`, image: 'assets/banners/homeo-banner1.svg' });
   localStorage.setItem('hundred_site_media', JSON.stringify(m));
   openMediaManagerModal();
 }
@@ -177,11 +177,10 @@ function handleFileSelect(event, inputId, previewImgId, defaultFolder) {
   const file = event.target.files[0];
   if (!file) return;
 
-  const inputEl = document.getElementById(inputId);
-  if (inputEl) inputEl.value = `${defaultFolder}${file.name}`;
-
   const reader = new FileReader();
   reader.onload = function(e) {
+    const inputEl = document.getElementById(inputId);
+    if (inputEl) inputEl.value = e.target.result;
     const prevEl = document.getElementById(previewImgId);
     if (prevEl) prevEl.src = e.target.result;
   };
@@ -325,7 +324,7 @@ function openAddServiceModal() {
     <div class="admin-row"><span>বিবরণ:</span><input type="text" id="new-svc-desc" placeholder="উপসর্গ ও পরামর্শের সংক্ষিপ্ত বিবরণ"/></div>
     <div class="admin-row"><span>পরামর্শের তথ্য:</span><input type="text" id="new-svc-p8" placeholder="আলোচনার সাপেক্ষে"/></div>
     <div class="admin-row"><span>ওষুধ নির্বাচন:</span><input type="text" id="new-svc-p12" placeholder="রোগীর অবস্থা অনুযায়ী"/></div>
-    <div class="admin-row"><span>ছবির পাথ:</span><input type="text" id="new-svc-photo" placeholder="assets/photos/new.jpg"/></div>
+    <div class="admin-row"><span>ছবির পাথ:</span><input type="text" id="new-svc-photo" placeholder="assets/photos/new.svg"/></div>
     <button class="admin-btn" style="width:100%;margin-top:10px" onclick="addNewServiceSubmit()">সার্ভিসটি যুক্ত করুন</button>
   `;
   showModal('নতুন সার্ভিস যুক্ত করুন', html);

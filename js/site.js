@@ -2,27 +2,6 @@
 // 🚀 ইমরান হোমিও হল — মূল ফ্রন্টএন্ড রেন্ডারিং ইঞ্জিন
 // =========================================================================
 
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyA5lSIQXsUVxgFQM3AnxgISyZAN0JZImBk",
-  authDomain: "iqbalrashed-86a1d.firebaseapp.com",
-  projectId: "iqbalrashed-86a1d",
-  storageBucket: "iqbalrashed-86a1d.firebasestorage.app",
-  messagingSenderId: "95216639687",
-  appId: "1:95216639687:web:80ee386c0d5553d649e8e2",
-  measurementId: "G-KJJC9FQKQJ"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
 let currentBannerIndex = 0;
 let bannerTimer = null;
 let revealObserver = null;
@@ -39,12 +18,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function getActiveContent() {
   const saved = localStorage.getItem('hundred_site_content');
-  return saved ? JSON.parse(saved) : SITE_CONTENT;
+  if (!saved) return SITE_CONTENT;
+  try {
+    return { ...SITE_CONTENT, ...JSON.parse(saved) };
+  } catch (error) {
+    return SITE_CONTENT;
+  }
 }
 
 function getActiveMedia() {
   const saved = localStorage.getItem('hundred_site_media');
-  return saved ? JSON.parse(saved) : SITE_MEDIA;
+  if (!saved) return SITE_MEDIA;
+  try {
+    const savedMedia = JSON.parse(saved);
+    return {
+      ...SITE_MEDIA,
+      ...savedMedia,
+      categories: { ...SITE_MEDIA.categories, ...(savedMedia.categories || {}) },
+      servicePhotos: { ...SITE_MEDIA.servicePhotos, ...(savedMedia.servicePhotos || {}) },
+      banners: Array.isArray(savedMedia.banners) ? savedMedia.banners : SITE_MEDIA.banners
+    };
+  } catch (error) {
+    return SITE_MEDIA;
+  }
 }
 
 function applySectionOrderAndVisibility() {
@@ -132,7 +128,7 @@ function renderBanners() {
 
   track.innerHTML = m.banners.map((b, i) => `
     <div class="banner-slide">
-      <img src="${b.image || 'assets/banners/banner1.jpg'}" alt="Banner ${i + 1}" onerror="this.style.display='none'"/>
+      <img src="${b.image || 'assets/banners/homeo-banner1.svg'}" alt="ইমরান হোমিও হল ব্যানার ${i + 1}" onerror="this.onerror=null;this.src='assets/banners/homeo-banner1.svg'"/>
     </div>
   `).join('');
 

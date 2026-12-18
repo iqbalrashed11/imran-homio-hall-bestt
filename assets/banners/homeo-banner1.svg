@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700">
+<defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#7b263a"/><stop offset="1" stop-color="#c46979"/></linearGradient></defs>
+<rect width="1600" height="700" fill="url(#g)"/><circle cx="1320" cy="350" r="250" fill="#fff" opacity=".10"/><circle cx="1320" cy="350" r="170" fill="#ffd700" opacity=".16"/>
+<g fill="#fff"><circle cx="1320" cy="350" r="75" opacity=".95"/><path d="M1320 260v180M1230 350h180" stroke="#c46979" stroke-width="28"/></g>
+<text x="120" y="300" fill="#fff" font-family="Arial,Sans-serif" font-size="72" font-weight="700">ইমরান হোমিও হল</text>
+<text x="120" y="390" fill="#ffe9ed" font-family="Arial,Sans-serif" font-size="42">প্রাকৃতিক ও ব্যক্তিকেন্দ্রিক হোমিওপ্যাথিক চিকিৎসা</text>
+<text x="120" y="470" fill="#ffd700" font-family="Arial,Sans-serif" font-size="32">বিশ্বস্ত পরামর্শ • নিরাপদ চিকিৎসা • গোপনীয়তা</text>
+</svg>
